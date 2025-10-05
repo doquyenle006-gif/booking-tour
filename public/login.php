@@ -1,124 +1,243 @@
 <?php
 session_start();
+include("../config/database.php");
 
-// Thiết lập thông tin kết nối CSDL (Cơ sở dữ liệu)
-// BẠN CẦN THAY THẾ CÁC GIÁ TRỊ NÀY BẰNG THÔNG TIN THỰC TẾ CỦA MÌNH
-$servername = "localhost";
-$username   = "root"; // Tên người dùng CSDL của bạn
-$password   = "";     // Mật khẩu CSDL của bạn
-$dbname     = "project_tour"; // Tên cơ sở dữ liệu của bạn
+// Check if this is an AJAX request
+$isAjax = !empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest';
 
 // Nếu đã đăng nhập, chuyển hướng về trang chủ
 if (!empty($_SESSION['user_id'])) {
-    header("Location: index.php");
-    exit;
+    if ($isAjax) {
+        echo "SUCCESS";
+        exit;
+    } else {
+        header("Location: index.php");
+        exit;
+    }
 }
 
 $msg = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // 1. Lấy và làm sạch dữ liệu đầu vào
-    $identifier = trim($_POST['email'] ?? ''); // Có thể là email hoặc tên đăng nhập
-    $input_pass = $_POST['password'] ?? ''; // Mật khẩu chưa qua xử lý
+    $email = trim($_POST['email'] ?? '');
+    $input_pass = $_POST['password'] ?? '';
 
-    if (empty($identifier) || empty($input_pass)) {
-        $msg = 'Vui lòng nhập đầy đủ email/tên và mật khẩu.';
+    if (empty($email) || empty($input_pass)) {
+        $msg = 'Vui lòng nhập đầy đủ email và mật khẩu.';
     } else {
-        // 2. Kết nối CSDL
-        $conn = new mysqli($servername, $username, $password, $dbname);
-
-        // Kiểm tra kết nối
-        if ($conn->connect_error) {
-            die("Kết nối thất bại: " . $conn->connect_error);
-        }
-
-        // 3. Chuẩn bị câu lệnh truy vấn (Sử dụng Prepared Statements để tránh SQL Injection)
-        // Tìm người dùng theo email HOẶC tên đăng nhập (giả sử cột 'email' và 'username' có trong bảng 'users')
-        $stmt = $conn->prepare("SELECT user_id, username, password_hash FROM users WHERE email = ? OR username = ?");
-        $stmt->bind_param("ss", $identifier, $identifier);
+        // 2. Chuẩn bị câu lệnh truy vấn (Sử dụng Prepared Statements để tránh SQL Injection)
+        // Tìm người dùng theo email trong bảng customers
+        $stmt = $conn->prepare("SELECT MaKH, HoTen, Email, MatKhau FROM customers WHERE Email = ?");
+        $stmt->bind_param("s", $email);
         $stmt->execute();
         $result = $stmt->get_result();
 
         if ($result->num_rows === 1) {
             $user = $result->fetch_assoc();
             
-            // 4. Xác minh mật khẩu đã băm (Hashing)
-            // LƯU Ý: 'password_hash' là tên cột chứa mật khẩu đã băm trong CSDL
-            if (password_verify($input_pass, $user['password_hash'])) {
+            // 3. Xác minh mật khẩu (Basic authentication - không hash)
+            if ($input_pass === $user['MatKhau']) {
                 // Đăng nhập thành công
-                $_SESSION['user_id']   = $user['user_id'];
-                $_SESSION['username'] = $user['username']; 
+                $_SESSION['user_id']   = $user['MaKH'];
+                $_SESSION['username'] = $user['HoTen'];
+                $_SESSION['email']    = $user['Email'];
                 
-                // Chuyển hướng về trang chủ
-                header("Location: index.php");
+                if ($isAjax) {
+                    echo "SUCCESS";
+                } else {
+                    header("Location: index.php");
+                }
                 exit;
             } else {
                 // Mật khẩu không khớp
-                $msg = 'Email/Tên đăng nhập hoặc mật khẩu không đúng.';
+                $msg = 'Email hoặc mật khẩu không đúng.';
             }
         } else {
             // Không tìm thấy người dùng
-            $msg = 'Email/Tên đăng nhập hoặc mật khẩu không đúng.';
+            $msg = 'Email hoặc mật khẩu không đúng.';
         }
 
-        // Đóng kết nối và statement
+        // Đóng statement
         $stmt->close();
-        $conn->close();
     }
 }
+
+// If not AJAX request, show the full page
+if (!$isAjax) {
 ?>
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<title>Đăng nhập</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đăng nhập - Tour Du Lịch</title>
+<link rel="stylesheet" href="../assets/css/style.css">
 <style>
-/* Giữ nguyên phần CSS */
-body {
-    font-family: Arial, sans-serif;
-    background: url('../assets/images/background.jpg') no-repeat center center fixed;
-    background-size: cover;
+/* Modern Login Styles */
+.login-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     display: flex;
-    justify-content: center;
     align-items: center;
-    height: 100vh;
-    margin: 0;
+    justify-content: center;
+    padding: 20px;
 }
-.container {
-    background: rgba(255,255,255,0.95);
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-    width: 350px;
+
+.login-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    overflow: hidden;
 }
-h2 { text-align:center; margin-bottom:20px; }
-input { width:100%; padding:8px; margin:8px 0; box-sizing: border-box; }
-button { width:100%; padding:10px; background:#007bff; color:#fff; border:none; border-radius:5px; cursor:pointer; }
-button:hover { background:#0056b3; }
-.alert {
-    background: #f8d7da;
-    color: #721c24;
-    padding: 10px;
-    margin-bottom: 10px;
-    border-radius: 5px;
+
+.login-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+}
+
+.login-header {
     text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-header h2 {
+    color: #2d3748;
+    margin-bottom: 8px;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.login-header p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #4a5568;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: #f8fafc;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.btn-login {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.login-footer a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.login-footer a:hover {
+    text-decoration: underline;
+}
+
+.alert {
+    background: #fed7d7;
+    color: #c53030;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-left: 4px solid #fc8181;
+    font-size: 14px;
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 30px 20px;
+    }
 }
 </style>
 </head>
 <body>
-<div class="container">
-    <h2>Đăng nhập</h2>
-    <?php if ($msg): ?>
-        <div class="alert"><?= htmlspecialchars($msg) ?></div>
-    <?php endif; ?>
-    <form method="POST" novalidate>
-        <label>Email hoặc tên:</label>
-        <input type="text" name="email" required value="<?= htmlspecialchars($identifier ?? '') ?>">
-
-        <label>Mật khẩu:</label>
-        <input type="password" name="password" required>
-
-        <button type="submit">Đăng nhập</button>
-    </form>
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <h2>Đăng nhập</h2>
+            <p>Chào mừng bạn trở lại</p>
+        </div>
+        
+        <?php if ($msg): ?>
+            <div class="alert"><?= htmlspecialchars($msg) ?></div>
+        <?php endif; ?>
+        
+        <form method="POST" novalidate>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" class="form-control" required
+                       placeholder="Nhập email của bạn" value="<?= htmlspecialchars($email ?? '') ?>">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Mật khẩu</label>
+                <input type="password" id="password" name="password" class="form-control" required
+                       placeholder="Nhập mật khẩu">
+            </div>
+            
+            <button type="submit" class="btn-login">Đăng nhập</button>
+        </form>
+        
+        <div class="login-footer">
+            <p>Chưa có tài khoản? <a href="register.php">Đăng ký ngay</a></p>
+        </div>
+    </div>
 </div>
 </body>
 </html>
+<?php
+}
+?>
