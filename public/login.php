@@ -1,5 +1,7 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 include("../config/database.php");
 
 // Check if this is an AJAX request
@@ -62,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// If not AJAX request, show the full page
+// Nếu không phải là yêu cầu AJAX, thì hiển thị toàn bộ trang.
 if (!$isAjax) {
 ?>
 <!DOCTYPE html>

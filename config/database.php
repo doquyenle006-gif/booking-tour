@@ -2,7 +2,7 @@
 // config/database.php
 $servername = "localhost";
 $username   = "root";
-$password   = "";            // nếu bạn đã đặt mật khẩu MySQL thì điền ở đây
+$password   = "";            
 $dbname     = "ql_tour";
 
 $conn = new mysqli($servername, $username, $password, $dbname);

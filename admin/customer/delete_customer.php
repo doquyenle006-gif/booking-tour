@@ -1,5 +1,9 @@
 <?php
-include '../includes/sidebar.php';
+session_start();
+if (empty($_SESSION['admin'])) {
+    header("Location: ../login.php");
+    exit;
+}
 include("../../config/database.php");
 
 $id = $_GET['id'] ?? 0;

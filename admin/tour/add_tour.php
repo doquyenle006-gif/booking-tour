@@ -1,7 +1,9 @@
 <?php
-include '../includes/sidebar.php'; // Bao gồm sidebar
-// session_start() đã được gọi trong sidebar.php
-// if (!isset($_SESSION['admin'])) $_SESSION['admin'] = true; // Đã được xử lý trong sidebar.php
+session_start();
+if (empty($_SESSION['admin'])) {
+    header("Location: ../login.php");
+    exit;
+}
 include("../../config/database.php");
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
@@ -20,9 +22,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $sql = "INSERT INTO tour (TenTour, DiaDiem, Gia, NgayKhoiHanh, HuongDanVien, hinhAnh)
             VALUES ('$TenTour', '$DiaDiem', '$Gia', '$NgayKH', '$HuongDanVien', '$hinhAnh')";
     $conn->query($sql);
-    header("Location: list_tour.php");
+    header("Location: ../tours.php");
     exit;
 }
+
+include '../includes/sidebar.php'; // Bao gồm sidebar
 ?>
 <!DOCTYPE html>
 <html lang="vi">

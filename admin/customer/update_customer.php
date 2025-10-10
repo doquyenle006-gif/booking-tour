@@ -1,5 +1,9 @@
 <?php
-include '../includes/sidebar.php';
+session_start();
+if (empty($_SESSION['admin'])) {
+    header("Location: ../login.php");
+    exit;
+}
 include("../../config/database.php");
 
 $id = $_GET['id'] ?? 0;
@@ -25,6 +29,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         echo "Lỗi: " . $conn->error;
     }
 }
+
+include '../includes/sidebar.php';
 ?>
 <!DOCTYPE html>
 <html lang="vi">

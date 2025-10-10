@@ -5,5 +5,5 @@ include("../../config/database.php");
 
 $id = $_GET['id'] ?? 0;
 $conn->query("DELETE FROM tour WHERE MaTour=$id");
-header("Location: list_tour.php");
+header("Location: ../tours.php");
 exit;

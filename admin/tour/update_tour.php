@@ -1,7 +1,9 @@
 <?php
-include '../includes/sidebar.php'; // Bao gồm sidebar
-// session_start() đã được gọi trong sidebar.php
-// if (!isset($_SESSION['admin'])) $_SESSION['admin'] = true; // Đã được xử lý trong sidebar.php
+session_start();
+if (empty($_SESSION['admin'])) {
+    header("Location: ../login.php");
+    exit;
+}
 include("../../config/database.php");
 
 $id = $_GET['id'] ?? 0;
@@ -22,9 +24,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     $sql = "UPDATE tour SET TenTour='$TenTour', DiaDiem='$DiaDiem', Gia='$Gia', NgayKhoiHanh='$NgayKH', HuongDanVien='$HuongDanVien', hinhAnh='$hinhAnh' WHERE MaTour=$id";
     $conn->query($sql);
-    header("Location: list_tour.php");
+    header("Location: ../tour/tours.php");
     exit;
 }
+
+include '../includes/sidebar.php'; // Bao gồm sidebar
 ?>
 <!DOCTYPE html>
 <html lang="vi">

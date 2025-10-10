@@ -14,7 +14,7 @@ $revenue_query = "SELECT SUM(t.Gia * b.SoLuong) as total_revenue
                   WHERE b.TrangThai = 'Đã xác nhận'";
 $total_revenue = $conn->query($revenue_query)->fetch_assoc()['total_revenue'] ?? 0;
 
-// Lấy booking gần đây (5 booking mới nhất)
+// Lấy booking gần đây (6 booking mới nhất)
 $recent_bookings = $conn->query("
     SELECT b.MaBooking, b.NgayDat, b.SoLuong, b.TrangThai,
            t.TenTour, c.HoTen, t.Gia
@@ -22,7 +22,7 @@ $recent_bookings = $conn->query("
     LEFT JOIN tour t ON b.MaTour = t.MaTour
     LEFT JOIN customers c ON b.MaKH = c.MaKH
     ORDER BY b.NgayDat DESC 
-    LIMIT 5
+    LIMIT 6
 ");
 
 // Lấy thống kê theo trạng thái booking

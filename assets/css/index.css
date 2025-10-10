@@ -1,11 +1,18 @@
 /* assets/css/index.css - Index Page Styles */
 /* Airbnb-style Design */
 .airbnb-hero {
-    /* background: linear-gradient(135deg, #FF385C 0%, #FF385C 50%, #FF385C 100%); */
+    /* Test with solid color first */
+    background-color: #FF385C;
     color: white;
     padding: 60px 0;
     margin: -20px -20px 40px -20px;
     text-align: center;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid red; /* Debug border to see element bounds */
 }
 
 .airbnb-hero h1 {
@@ -166,6 +173,8 @@
     overflow: hidden;
     transition: transform 0.2s, box-shadow 0.2s;
     cursor: pointer;
+    background: white;
+    border: 1px solid #e0e0e0;
 }
 
 .tour-card:hover {
@@ -208,11 +217,46 @@
     font-size: 16px;
     font-weight: 600;
     color: #222;
+    margin-bottom: 12px;
 }
 
 .tour-price span {
     font-weight: 400;
     color: #717171;
+}
+
+/* Tour Action Section */
+.tour-action {
+    padding: 12px 8px 16px;
+    border-top: 1px solid #f0f0f0;
+    margin-top: 8px;
+    text-align: center;
+}
+
+.book-button {
+    display: inline-block;
+    background: #FF385C;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+    min-width: 120px;
+}
+
+.book-button:hover {
+    background: #e31c5f;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 56, 92, 0.3);
+}
+
+.book-button:active {
+    transform: translateY(0);
 }
 
 .section-title {
