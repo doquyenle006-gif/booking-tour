@@ -11,6 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $DiaDiem = $_POST['DiaDiem'];
     $Gia = $_POST['Gia'];
     $NgayKH = $_POST['NgayKhoiHanh'];
+    $NgayKT = $_POST['NgayKetThuc'];
     $HuongDanVien = $_POST['HuongDanVien'];
     $hinhAnh = "";
 
@@ -19,8 +20,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         move_uploaded_file($_FILES['hinhAnh']['tmp_name'], "../../assets/images/$hinhAnh");
     }
 
-    $sql = "INSERT INTO tour (TenTour, DiaDiem, Gia, NgayKhoiHanh, HuongDanVien, hinhAnh)
-            VALUES ('$TenTour', '$DiaDiem', '$Gia', '$NgayKH', '$HuongDanVien', '$hinhAnh')";
+    $sql = "INSERT INTO tour (TenTour, DiaDiem, Gia, NgayKhoiHanh, NgayKetThuc, HuongDanVien, hinhAnh)
+            VALUES ('$TenTour', '$DiaDiem', '$Gia', '$NgayKH', '$NgayKT', '$HuongDanVien', '$hinhAnh')";
     $conn->query($sql);
     header("Location: ../tour/tours.php");
     exit;
@@ -51,6 +52,9 @@ include '../includes/sidebar.php'; // Bao gồm sidebar
 
             <label>Ngày khởi hành:</label>
             <input type="date" name="NgayKhoiHanh">
+
+            <label>Ngày kết thúc:</label>
+            <input type="date" name="NgayKetThuc">
 
             <label>HDV:</label>
             <input type="text" name="HuongDanVien">

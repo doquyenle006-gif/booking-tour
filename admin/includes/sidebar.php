@@ -330,8 +330,8 @@ body.sidebar-collapsed {
                 </a>
             </li>
             <li class="<?php echo ($current_page == 'user/users.php') ? 'active' : ''; ?>">
-                <a href="<?= $base_path ?>user/users.php" data-tooltip="Quản lý Người dùng">
-                    👥 <span>Quản lý Người dùng</span>
+                <a href="<?= $base_path ?>user/users.php" data-tooltip="Quản lý Khách hàng">
+                    👥 <span>Quản lý Khách hàng</span>
                 </a>
             </li>
         </ul>

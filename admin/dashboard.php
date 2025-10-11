@@ -129,7 +129,7 @@ $booking_status = $conn->query("
                         📊 Quản lý Đặt tour
                     </a>
                     <a href="user/users.php" class="action-btn">
-                        👥 Quản lý Người dùng
+                        👥 Quản lý Khách hàng
                     </a>
                     <a href="tour/add_tour.php" class="action-btn">
                         ➕ Thêm Tour mới

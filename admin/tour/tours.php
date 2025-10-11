@@ -45,6 +45,7 @@ $result = $conn->query($sql);
                         <th>Địa điểm</th>
                         <th>Giá</th>
                         <th>Ngày khởi hành</th>
+                        <th>Ngày kết thúc</th>
                         <th>Hướng dẫn viên</th>
                         <th>Ảnh</th>
                         <th>Thao tác</th>
@@ -59,6 +60,7 @@ $result = $conn->query($sql);
                                 <td><?= htmlspecialchars($row['DiaDiem']) ?></td>
                                 <td><?= number_format($row['Gia'], 0, ',', '.') ?>₫</td>
                                 <td><?= date('d/m/Y', strtotime($row['NgayKhoiHanh'])) ?></td>
+                                <td><?= date('d/m/Y', strtotime($row['NgayKetThuc'])) ?></td>
                                 <td><?= htmlspecialchars($row['HuongDanVien']) ?></td>
                                 <td>
                                     <?php if(!empty($row['hinhAnh'])): ?>
@@ -77,7 +79,7 @@ $result = $conn->query($sql);
                         <?php endwhile; ?>
                     <?php else: ?>
                         <tr>
-                            <td colspan="8">
+                            <td colspan="9">
                                 <div class="empty-state">
                                     <p>📭 Chưa có tour nào trong hệ thống</p>
                                 </div>
