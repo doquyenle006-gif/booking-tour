@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $sql = "INSERT INTO tour (TenTour, DiaDiem, Gia, NgayKhoiHanh, HuongDanVien, hinhAnh)
             VALUES ('$TenTour', '$DiaDiem', '$Gia', '$NgayKH', '$HuongDanVien', '$hinhAnh')";
     $conn->query($sql);
-    header("Location: ../tours.php");
+    header("Location: ../tour/tours.php");
     exit;
 }
 

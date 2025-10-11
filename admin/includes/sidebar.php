@@ -16,7 +16,7 @@ $current_dir = basename(dirname($_SERVER['PHP_SELF']));
 
 // Xác định đường dẫn cơ sở cho các liên kết trong sidebar
 $base_path = '';
-if ($current_dir == 'tour' || $current_dir == 'booking' || $current_dir == 'customer') {
+if ($current_dir == 'tour' || $current_dir == 'booking' || $current_dir == 'customer' || $current_dir == 'user') {
     $base_path = '../'; // Nếu đang ở trong thư mục con, cần lùi lại một cấp
     $current_page = $current_dir . '/' . $current_page; // Cập nhật current_page để so sánh
 }
@@ -329,9 +329,9 @@ body.sidebar-collapsed {
                     📋 <span>Quản lý Đặt Tour</span>
                 </a>
             </li>
-            <li class="<?php echo ($current_page == 'customer/customers.php') ? 'active' : ''; ?>">
-                <a href="<?= $base_path ?>customer/customers.php" data-tooltip="Quản lý Khách hàng">
-                    👥 <span>Quản lý Khách hàng</span>
+            <li class="<?php echo ($current_page == 'user/users.php') ? 'active' : ''; ?>">
+                <a href="<?= $base_path ?>user/users.php" data-tooltip="Quản lý Người dùng">
+                    👥 <span>Quản lý Người dùng</span>
                 </a>
             </li>
         </ul>

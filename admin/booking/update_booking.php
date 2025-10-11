@@ -13,7 +13,7 @@ $booking = $conn->query("SELECT b.MaBooking, b.NgayDat, b.SoLuong, b.TrangThai,
                                t.TenTour, c.HoTen
                         FROM bookings b
                         LEFT JOIN tour t ON b.MaTour = t.MaTour
-                        LEFT JOIN customers c ON b.MaKH = c.MaKH
+                        LEFT JOIN users c ON b.MaKH = c.MaKH
                         WHERE b.MaBooking = $id")->fetch_assoc();
 
 if (!$booking) {

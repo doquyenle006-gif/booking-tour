@@ -28,8 +28,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $msg = 'Vui lòng nhập đầy đủ email và mật khẩu.';
     } else {
         // 2. Chuẩn bị câu lệnh truy vấn (Sử dụng Prepared Statements để tránh SQL Injection)
-        // Tìm người dùng theo email trong bảng customers
-        $stmt = $conn->prepare("SELECT MaKH, HoTen, Email, MatKhau FROM customers WHERE Email = ?");
+        // Tìm người dùng theo email trong bảng users
+        $stmt = $conn->prepare("SELECT MaKH, HoTen, Email, MatKhau FROM users WHERE Email = ?");
         $stmt->bind_param("s", $email);
         $stmt->execute();
         $result = $stmt->get_result();

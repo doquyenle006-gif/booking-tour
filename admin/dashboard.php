@@ -4,7 +4,7 @@ include("../config/database.php");
 
 // Lấy thống kê tổng quan
 $total_tours = $conn->query("SELECT COUNT(*) as count FROM tour")->fetch_assoc()['count'];
-$total_customers = $conn->query("SELECT COUNT(*) as count FROM customers")->fetch_assoc()['count'];
+$total_customers = $conn->query("SELECT COUNT(*) as count FROM users WHERE Quyen = 'user'")->fetch_assoc()['count'];
 $total_bookings = $conn->query("SELECT COUNT(*) as count FROM bookings")->fetch_assoc()['count'];
 
 // Lấy tổng doanh thu (giả sử tính từ giá tour và số lượng booking)
@@ -20,8 +20,8 @@ $recent_bookings = $conn->query("
            t.TenTour, c.HoTen, t.Gia
     FROM bookings b
     LEFT JOIN tour t ON b.MaTour = t.MaTour
-    LEFT JOIN customers c ON b.MaKH = c.MaKH
-    ORDER BY b.NgayDat DESC 
+    LEFT JOIN users c ON b.MaKH = c.MaKH
+    ORDER BY b.NgayDat DESC
     LIMIT 6
 ");
 
@@ -341,8 +341,8 @@ body {
                     <a href="booking/bookings.php" class="action-btn">
                         📊 Quản lý Đặt tour
                     </a>
-                    <a href="customer/customers.php" class="action-btn">
-                        👥 Quản lý Khách hàng
+                    <a href="user/users.php" class="action-btn">
+                        👥 Quản lý Người dùng
                     </a>
                     <a href="tour/add_tour.php" class="action-btn">
                         ➕ Thêm Tour mới

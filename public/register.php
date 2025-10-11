@@ -14,11 +14,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $phone = $conn->real_escape_string($_POST['phone']);
     $pass = $conn->real_escape_string($_POST['password']); // Store password without hashing
 
-    $check = $conn->query("SELECT * FROM customers WHERE Email='$email'");
+    $check = $conn->query("SELECT * FROM users WHERE Email='$email'");
     if ($check->num_rows) {
         $msg = "Email đã được đăng ký.";
     } else {
-        $conn->query("INSERT INTO customers (HoTen, Email, MatKhau, SoDienThoai) VALUES ('$name','$email','$pass','$phone')");
+        $conn->query("INSERT INTO users (HoTen, Email, MatKhau, SoDienThoai) VALUES ('$name','$email','$pass','$phone')");
         if ($isAjax) {
             echo "SUCCESS";
         } else {
