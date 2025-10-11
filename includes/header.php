@@ -18,14 +18,35 @@ if (session_status() === PHP_SESSION_NONE) {
   <header class="airbnb-header">
     <div class="header-container">
       <a href="index.php" class="logo">
-        <span class="logo-icon">✈️</span>
-        <span>VietTravel</span>
+        <img src="../assets/images/logo.png" alt="VietTravel Logo" class="logo-image">
       </a>
       <nav class="header-nav">
         <?php if (isset($_SESSION['user_id'])): ?>
           <!-- <a href="booking.php" class="nav-link">Đặt tour</a> -->
-          <span class="user-greeting">Xin chào, <?= htmlspecialchars($_SESSION['username']) ?></span>
-          <a href="logout.php" class="nav-link">Đăng xuất</a>
+          <div class="profile-dropdown">
+            <button class="profile-toggle" onclick="toggleProfileDropdown()">
+              <div class="profile-avatar">
+                <span class="avatar-icon">👤</span>
+              </div>
+              <span class="user-greeting">Xin chào, <?= htmlspecialchars($_SESSION['username']) ?></span>
+              <span class="dropdown-arrow">▼</span>
+            </button>
+            <div class="dropdown-menu" id="profileDropdown">
+              <a href="user_dashboard.php" class="dropdown-item">
+                <span class="item-icon">👤</span>
+                <span>Tài khoản của tôi</span>
+              </a>
+              <a href="user_dashboard.php?page=bookings" class="dropdown-item">
+                <span class="item-icon">📋</span>
+                <span>Lịch sử đặt tour</span>
+              </a>
+              <div class="dropdown-divider"></div>
+              <a href="logout.php" class="dropdown-item">
+                <span class="item-icon">🚪</span>
+                <span>Đăng xuất</span>
+              </a>
+            </div>
+          </div>
         <?php else: ?>
           <span class="nav-link" onclick="openModal('login')">Đăng nhập</span>
           <span class="nav-link primary" onclick="openModal('register')">Đăng ký</span>
@@ -105,6 +126,21 @@ if (session_status() === PHP_SESSION_NONE) {
   </div>
   
   <script>
+    function toggleProfileDropdown() {
+      const dropdown = document.getElementById('profileDropdown');
+      dropdown.classList.toggle('active');
+    }
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(e) {
+      const dropdown = document.getElementById('profileDropdown');
+      const toggle = document.querySelector('.profile-toggle');
+      
+      if (dropdown && toggle && !toggle.contains(e.target) && !dropdown.contains(e.target)) {
+        dropdown.classList.remove('active');
+      }
+    });
+
     function openModal(type) {
       const modal = document.getElementById(type + 'Modal');
       modal.classList.add('active');

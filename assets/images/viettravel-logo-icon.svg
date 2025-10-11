@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    :root {
+      --brand-blue: #0B4C8B;
+      --brand-red: #D7372F;
+      --brand-white: #FFFFFF;
+    }
+  </style>
+  <circle cx="256" cy="256" r="240" fill="var(--brand-red)"/>
+  <path d="M128,304
+           C208,224 268,214 352,220
+           C316,244 268,268 232,290
+           C196,312 172,324 148,346
+           L128,304Z" fill="var(--brand-blue)"/>
+  <path d="M144,292
+           C216,236 274,230 346,234
+           C312,254 266,278 232,298
+           C198,318 176,330 156,348
+           L144,292Z" fill="var(--brand-white)"/>
+  <path d="M136,278
+           C198,228 280,204 366,208
+           C364,216 358,226 350,234
+           C278,230 220,238 148,292Z" fill="var(--brand-blue)"/>
+</svg>
